@@ -1,0 +1,28 @@
+name: NIYOUploader
+options:
+  bundleIdPrefix: com.nishan1856
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    from: 0.9.19
+targets:
+  NIYOUploader:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nishan1856.niyouploader
+        PRODUCT_NAME: NIYOUploader
+        INFOPLIST_KEY_CFBundleDisplayName: NIYOUploader
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UIBackgroundModes: []
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - package: ZIPFoundation
