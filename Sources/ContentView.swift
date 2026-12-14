@@ -156,7 +156,7 @@ struct ContentView: View {
                     }.disabled(loadingReleases || githubOwner.isEmpty || githubRepo.isEmpty)
                 }
                 if releases.isEmpty {
-                    ContentUnavailableView("No releases loaded", systemImage: "arrow.down.circle", description: Text("Enter a public GitHub repository and load its releases."))
+                    emptyState("No releases loaded", icon: "arrow.down.circle", detail: "Enter a public GitHub repository and load its releases.")
                 }
                 ForEach(releases) { release in
                     Section(release.name ?? release.tag_name) {
@@ -183,7 +183,7 @@ struct ContentView: View {
         NavigationStack {
             List {
                 if history.isEmpty {
-                    ContentUnavailableView("No applied packs", systemImage: "clock", description: Text("Your applied pack history will appear here."))
+                    emptyState("No applied packs", icon: "clock", detail: "Your applied pack history will appear here.")
                 }
                 ForEach(history) { item in
                     VStack(alignment: .leading, spacing: 5) {
@@ -241,6 +241,14 @@ struct ContentView: View {
             content()
         }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
             .background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func emptyState(_ title: String, icon: String, detail: String) -> some View {
+        VStack(spacing: 8) {
+            Image(systemName: icon).font(.system(size: 30)).foregroundStyle(.secondary)
+            Text(title).font(.headline)
+            Text(detail).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }.frame(maxWidth: .infinity).padding(.vertical, 24)
     }
 
     private func infoRow(_ title: String, value: String) -> some View {
